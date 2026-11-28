@@ -2,6 +2,7 @@ param(
     [switch]$UseRedditUrl = $false
 )
 
+$OutputEncoding = [Console]::OutputEncoding = [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding $false
 [xml]$rss = [Console]::In.ReadToEnd().Trim()
 
 foreach ($item in $rss.rss.channel.item) {
@@ -27,10 +28,9 @@ foreach ($item in $rss.rss.channel.item) {
 }
 
 $settings = New-Object System.Xml.XmlWriterSettings
-$settings.Indent = $true
-$settings.Encoding = New-Object System.Text.UTF8Encoding($false)
-$settings.OmitXmlDeclaration = $false
+$settings.OmitXmlDeclaration = $true
 
+Write-Output '<?xml version="1.0" encoding="utf-8"?>'
 $writer = [System.Xml.XmlWriter]::Create([Console]::Out, $settings)
 $rss.Save($writer)
 $writer.Flush()
