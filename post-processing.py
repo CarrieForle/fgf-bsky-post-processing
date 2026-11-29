@@ -11,8 +11,7 @@ parser.add_argument(
     help="Replace Bluesky link with Reddit URL"
 )
 args = parser.parse_args()
-
-rss_data = sys.stdin.read().strip().encode("utf-8", "ignore").decode()
+rss_data = sys.stdin.read().encode("utf-8", "surrogateescape").decode("utf-8", "surrogateescape").strip()
 root = ElementTree.fromstring(rss_data)
 
 for item in root.findall(r"./channel/item"):
@@ -23,7 +22,6 @@ for item in root.findall(r"./channel/item"):
 
         if match:
             link = item.find("link")
-            print(link)
 
             if link is None:
                 link = ElementTree.SubElement(item, "link")
