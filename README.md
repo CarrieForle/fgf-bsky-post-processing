@@ -34,6 +34,6 @@ python3 -c "$(curl -fsL https://raw.githubusercontent.com/CarrieForle/fgf-bsky-p
 
 The script will update automatically. If you don't want auto update, swap the URL in the command to the following:
 
-**Windows**: https://raw.githubusercontent.com/CarrieForle/fgf-bsky-post-processing/e08458edbfb71ea09ab861d367255afdd08857e3/post-processing.ps1
+**Windows**: https://raw.githubusercontent.com/CarrieForle/fgf-bsky-post-processing/f62768b5f192aadae59908a32b79b8b4af5f33b4/post-processing.ps1
 
-**Mac/Linux**: https://raw.githubusercontent.com/CarrieForle/fgf-bsky-post-processing/0a85c615b4faf8f3cd3c8cf15900c953777719e0/post-processing.py
+**Mac/Linux**: https://raw.githubusercontent.com/CarrieForle/fgf-bsky-post-processing/f62768b5f192aadae59908a32b79b8b4af5f33b4/post-processing.py
