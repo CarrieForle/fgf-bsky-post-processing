@@ -21,12 +21,17 @@ for item in root.findall(r"./channel/item"):
         match = re.search(r"(?:https://)?redd\.it/\w+", body)
 
         if match:
+            link_text = match[0]
+
+            if not link_text.startswith("https://"):
+                link_text = f"https://{link_text}"
+
             link = item.find("link")
 
             if link is None:
                 link = ElementTree.SubElement(item, "link")
 
-            link.text = match[0]
+            link.text = link_text
 
     title = body.split(r" is free! See the /r/FreeGameFindings thread below", 1)[0]
     title = title.split("\n", 1)[0].strip()

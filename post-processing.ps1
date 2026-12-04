@@ -9,7 +9,14 @@ foreach ($item in $rss.rss.channel.item) {
     $body = [System.Net.WebUtility]::HtmlDecode($item.description)
 
     if ($UseRedditUrl -and $body -match '(?:https://)?redd\.it/\w+') {
-        $item.link = $Matches[0]
+        $link = $Matches[0]
+
+        if ($link -notmatch '^https://')
+        {
+            $link = "https://$link"
+        }
+
+        $item.link = $link
     }
 
     $title = ($body -split ' is free! See the /r/FreeGameFindings thread below', 2)[0]
